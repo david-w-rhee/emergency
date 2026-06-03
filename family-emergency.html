@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>Found a Child? Please Call</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&family=DM+Sans:wght@400;500&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream: #FAF7F2;
+      --warm-white: #FFFEFB;
+      --amber: #D47A2A;
+      --amber-light: #E8952F;
+      --dark: #1A1410;
+      --mid: #5C4A35;
+      --soft: #9C8470;
+      --border: #E8DDD0;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--cream);
+      font-family: 'DM Sans', sans-serif;
+      color: var(--dark);
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+
+    .card {
+      background: var(--warm-white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      max-width: 400px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 4px 32px rgba(26,20,16,0.10), 0 1px 4px rgba(26,20,16,0.06);
+      animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .header {
+      background: var(--amber);
+      padding: 28px 28px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: -30px; left: 20px;
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+    }
+
+    .alert-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 100px;
+      padding: 4px 12px 4px 8px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .alert-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #fff;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.8); }
+    }
+
+    .alert-badge span {
+      font-size: 11px;
+      font-weight: 500;
+      color: #fff;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .header h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      position: relative;
+      z-index: 1;
+    }
+
+    .header h1 em {
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .body {
+      padding: 28px;
+    }
+
+    .instruction {
+      font-size: 15px;
+      color: var(--mid);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .instruction strong {
+      color: var(--dark);
+      font-weight: 500;
+    }
+
+    .names-section {
+      margin-bottom: 28px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 10px;
+    }
+
+    .names {
+      display: flex;
+      gap: 10px;
+    }
+
+    .name-chip {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .name-chip .name {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--dark);
+    }
+
+    .name-chip .born {
+      font-size: 11px;
+      color: var(--soft);
+    }
+
+    .call-section {}
+
+    .call-label {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--soft);
+      margin-bottom: 10px;
+    }
+
+    .call-button {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--dark);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .call-button:active {
+      background: var(--mid);
+      transform: scale(0.98);
+    }
+
+    .call-info {}
+
+    .call-info .call-cta {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--amber-light);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .call-info .number {
+      font-family: 'Fraunces', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.01em;
+    }
+
+    .call-icon {
+      width: 44px; height: 44px;
+      background: var(--amber);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .call-icon svg {
+      width: 20px; height: 20px;
+      fill: #fff;
+    }
+
+    .footer {
+      padding: 16px 28px 24px;
+      text-align: center;
+    }
+
+    .footer p {
+      font-size: 12px;
+      color: var(--soft);
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="header">
+    <div class="alert-badge">
+      <div class="alert-dot"></div>
+      <span>Lost Child</span>
+    </div>
+    <h1>Please help <em>this child</em><br>get home safely.</h1>
+  </div>
+
+  <div class="body">
+    <p class="instruction">
+      If you've found a lost child, please <strong>call the number below</strong> immediately. Their family is looking for them.
+    </p>
+
+    <div class="names-section">
+      <div class="section-label">The child may be named</div>
+      <div class="names">
+        <div class="name-chip">
+          <span class="name">Roy</span>
+          <span class="born">Born 2022</span>
+        </div>
+        <div class="name-chip">
+          <span class="name">Roma</span>
+          <span class="born">Born 2025</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="call-section">
+      <div class="call-label">Emergency Contact</div>
+      <a class="call-button" href="tel:+12019667224">
+        <div class="call-info">
+          <div class="call-cta">Tap to call now</div>
+          <div class="number">(201) 966-7224</div>
+        </div>
+        <div class="call-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+          </svg>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Thank you for helping keep our family safe. 🧡</p>
+  </div>
+</div>
+
+</body>
+</html>
